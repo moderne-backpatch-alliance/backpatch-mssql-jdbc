@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 9.4.1.jre8-backpatch-00001
+baseline: v9.4.1.jre8+backpatch.baseline
+fixes:
+  - cve: CVE-2025-59250
+    upstream_fix_url: https://github.com/microsoft/mssql-jdbc/commit/25ad7cb5acccd7081914ebb2248956b7ba4eadc2
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-59250
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-mssql-jdbc/commit/3eb4194
+    basis: adapted
+    artifacts:
+      - com.microsoft.sqlserver:mssql-jdbc
+    note: New in this release; ported onto 9.4.1.jre8; fixed at 9.4.1.jre8-backpatch-00001 (backpatch-mssql-jdbc@3eb4194).
+tests:
+  commit: 3eb419454e5b40b3174f3798aebfa40192da1191
+  command: mvn -B -T1 -Pjre8 -Djacoco.skip=true -Dtest=MaxResultBufferParserTest,UtilTest,SQLServerDataTableTest,SSLCertificateValidation -Dmaven.test.failure.ignore=true clean test
+  runtime: OpenJDK 16.0.1, Apache Maven 3.9.16
+  report: mssql-jdbc-9.4.1.jre8-backpatch-00001-tests.zip
+  report_sha256: 60206115f49e510f69667cbc63861265cb01b3c0e9840f0cb45d8b02a8dfcd93
+  result: pass
+  note: "60 tests at the patch commit, 0 of them skipped by the suite, 0 failed, 0 errors. Built on OpenJDK 16.0.1 (macOS x64) with Maven 3.9.16, profile jre8 (Central's mssql-jdbc 9.4.1.jre8 jar names Build-Jdk 16.0.1; the baseline built here, with the ten localized resource bundles from Central's sources jar, equals Central's jar, 416 of 416 classes). The suite runs the test classes that need no SQL Server: SSLCertificateValidation (upstream's test for this fix), MaxResultBufferParserTest, UtilTest and SQLServerDataTableTest. The other 81 test classes extend AbstractTest, which connects to a SQL Server in its class setup, and are not run. Central's jar carries Microsoft's signature (META-INF/MSFTSIG.SF, MSFTSIG.RSA), which can't survive changed bytes, so the built jar is unsigned, as on other lines whose Central jars are vendor-signed."
